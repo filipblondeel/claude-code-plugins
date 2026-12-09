@@ -1,0 +1,9 @@
+{
+  "name": "git-statusline",
+  "version": "0.1.0",
+  "description": "Shows the current git repo, branch, ahead/behind and change counts in the status line",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "FiftyThree IT"
+  }
+}

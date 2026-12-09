@@ -1,0 +1,14 @@
+{
+  "name": "fiftythree-it",
+  "owner": {
+    "name": "FiftyThree IT"
+  },
+  "plugins": [
+    {
+      "name": "git-statusline",
+      "source": "./plugins/git-statusline",
+      "description": "Shows the current git repo, branch, ahead/behind and change counts in the status line"
+    }
+  ],
+  "description": "FiftyThree IT Claude Code plugins"
+}
