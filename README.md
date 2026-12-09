@@ -23,7 +23,7 @@ It refreshes at the start of a session, after each tool call, at the end of each
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install git-statusline --marketplace fiftythree-it/claude-code-plugins
+/plugin install <plugin-name> --marketplace fiftythree-it/claude-code-plugins
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope = every session).
@@ -31,9 +31,38 @@ Answer `y` to add the marketplace, then pick a scope (user scope = every session
 From a shell:
 
 ```
-claude plugin install git-statusline --marketplace fiftythree-it/claude-code-plugins
+claude plugin install <plugin-name> --marketplace fiftythree-it/claude-code-plugins
 ```
 
 In the desktop app: click **+** next to the prompt box → **Plugins** → **Add marketplace** with `fiftythree-it/claude-code-plugins`, then **Add plugin**.
 
 This repository is private: installing needs read access on GitHub and a git credential for github.com already on your machine (an SSH key, or `gh auth login` followed by `gh auth setup-git`).
+
+## Uninstall
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin uninstall <plugin-name>@fiftythree-it
+```
+
+From a shell:
+
+```
+claude plugin uninstall <plugin-name>@fiftythree-it
+```
+
+If you installed it in project or local scope, add `--scope project` or `--scope local` to the shell command, and run it from that project's directory.
+
+In the desktop app: click **+** next to the prompt box → **Plugins**, find the plugin and remove it.
+
+To switch it off for a while without uninstalling, use `disable` instead of `uninstall` (and `enable` to turn it back on).
+
+The status line goes back to the default in new sessions. Restart any session that's already open.
+
+To also remove the marketplace (do this once every plugin from it is uninstalled):
+
+```
+/plugin marketplace remove fiftythree-it
+```
+
