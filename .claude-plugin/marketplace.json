@@ -1,7 +1,8 @@
 {
   "name": "fiftythree-it",
   "owner": {
-    "name": "FiftyThree IT"
+    "name": "FiftyThree IT BV",
+    "url": "https://fiftythree-it.be"
   },
   "plugins": [
     {
@@ -10,5 +11,5 @@
       "description": "Shows the current git repo, branch, ahead/behind and change counts in the status line"
     }
   ],
-  "description": "FiftyThree IT Claude Code plugins"
+  "description": "FiftyThree IT - Claude Code plugins"
 }
