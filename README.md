@@ -22,6 +22,21 @@ It refreshes at the start of a session, after each tool call, at the end of each
 
 It adds its own line to the status line rather than taking it over, so it composes with your own `statusLine` command and with other status-line plugins. Each plugin's line carries an invisible sort key so the rows always stack in the same order (git-statusline uses key 10); a user's own status output has no key and sits on top.
 
+### context-statusline
+
+Shows how full the main session's context window is, on its own line below the git line:
+
+```
+🧠 84k/200k 42%
+```
+
+- Measures the input tokens of the most recent main-session response (uncached + cache-read + cache-written) out of the model's raw context window — not cumulative session usage, and not subagents.
+- Dim below 60% full, yellow from 60%, red from 85%.
+- Updates after every main-session response, including mid-turn.
+- Hidden until the first response, and again right after `/clear` (no estimates).
+
+It composes with `git-statusline`: when both are installed the context line always sits below the git line, whichever plugin's hook runs first.
+
 ## Install
 
 At the prompt of a Claude Code terminal session:

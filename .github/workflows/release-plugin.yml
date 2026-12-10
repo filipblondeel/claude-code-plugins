@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - git-statusline
+          - context-statusline
       version:
         description: Version (X.Y.Z). Leave empty to use the current version without -SNAPSHOT.
         required: false
