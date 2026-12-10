@@ -20,6 +20,8 @@ Shows git info for the session's working directory in Claude Code's status line:
 
 It refreshes at the start of a session, after each tool call, at the end of each turn, and every 15 seconds.
 
+It adds its own line to the status line rather than taking it over, so it composes with your own `statusLine` command and with other status-line plugins. Each plugin's line carries an invisible sort key so the rows always stack in the same order (git-statusline uses key 10); a user's own status output has no key and sits on top.
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
@@ -62,6 +64,14 @@ The workflow:
 3. Bumps the plugin on `main` to the next minor snapshot, e.g. `0.3.0-SNAPSHOT`.
 
 When you add a plugin, add its folder name to the `plugin` options in `.github/workflows/release-plugin.yml`.
+
+## Tests
+
+Pure helpers have unit tests under `test/`, run with Node's built-in runner (no dependencies):
+
+```
+node --test "test/**/*.test.ts"
+```
 
 ## Uninstall
 

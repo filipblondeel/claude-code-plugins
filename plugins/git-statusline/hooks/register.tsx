@@ -1,6 +1,10 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, RenderChildren } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 import type { Info, PullRequest, RepoLink } from '../types'
+import { insertStatusLine, osc8 } from './statusline'
+
+/** This plugin's row in the shared status line. See statusline.ts. */
+const SORT_KEY = 10
 
 const info = atom({ plugin: 'git-statusline', key: 'info' } as const, null as Info)
 
@@ -165,20 +169,11 @@ export const register: Register = on => {
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
     const value = await read($, info)
     if (value === null) return next(e)
-    if (!value.remote && value.prs.length === 0) {
-      return next({ ...e, props: { ...e.props, text: value.text } })
-    }
-    const { Box, Text, Link } = $.ui.resolve(e)
-    const parts: RenderChildren[] = [value.text]
-    if (value.remote) {
-      parts.push('  🔗 ', <Link href={value.remote.href}>{value.remote.label}</Link>)
-    }
-    if (value.prs.length > 0) parts.push('  🔀 PR')
-    for (const pr of value.prs) parts.push(' ', <Link href={pr.url}>{`#${pr.number}`}</Link>)
-    return (
-      <Box>
-        <Text dimColor>{parts}</Text>
-      </Box>
-    )
+    let line = value.text
+    if (value.remote) line += `  🔗 ${osc8(value.remote.href, value.remote.label)}`
+    if (value.prs.length > 0) line += '  🔀 PR'
+    for (const pr of value.prs) line += ` ${osc8(pr.url, `#${pr.number}`)}`
+    const text = insertStatusLine(e.props.text, SORT_KEY, line)
+    return next({ ...e, props: { ...e.props, text } })
   })
 }
