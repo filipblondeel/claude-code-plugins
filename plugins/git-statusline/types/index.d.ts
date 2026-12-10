@@ -1,7 +1,15 @@
-export type Line = string | null
+export type RepoLink = { label: string; href: string }
+
+export type PullRequest = { number: number; url: string; title: string }
+
+export type Info = {
+  text: string
+  remote: RepoLink | null
+  prs: PullRequest[]
+} | null
 
 declare module 'claude-code' {
   interface PluginState {
-    'git-statusline': { line: Line }
+    'git-statusline': { info: Info }
   }
 }

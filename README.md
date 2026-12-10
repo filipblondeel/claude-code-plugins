@@ -9,12 +9,14 @@ FiftyThree IT's Claude Code plugins, installable from this private marketplace.
 Shows git info for the session's working directory in Claude Code's status line:
 
 ```
-📦 my-repo  🌿 feature/x ↑2 | 1 staged 3 modified 2 untracked
+📦 my-repo  🌿 feature/x ↑2 | 1 staged 3 modified 2 untracked  🔗 my-org/my-repo  🔀 PR #42
 ```
 
 - Repo name and branch (or short commit hash when detached).
 - ↑/↓ commits ahead of/behind the upstream; for unpushed branches, compared against `origin/main` (or `origin/HEAD`).
 - Staged, modified and untracked file counts, or `clean`.
+- A clickable link to the remote repository (the branch's remote, else `origin`), for GitHub, GitLab, Bitbucket and other hosts.
+- Clickable links to open pull requests for the checked-out branch, on GitHub. This needs the [GitHub CLI](https://cli.github.com) (`gh`), signed in. PRs are looked up at most once a minute.
 
 It refreshes at the start of a session, after each tool call, at the end of each turn, and every 15 seconds.
 
