@@ -38,7 +38,12 @@ claude plugin install <plugin-name> --marketplace fiftythree-it/claude-code-plug
 
 In the desktop app: click **+** next to the prompt box → **Plugins** → **Add marketplace** with `fiftythree-it/claude-code-plugins`, then **Add plugin**.
 
-This repository is private: installing needs read access on GitHub and a git credential for github.com already on your machine (an SSH key, or `gh auth login` followed by `gh auth setup-git`).
+This repository is private: installing needs read access on GitHub and a git credential for `https://github.com` on your machine. Released plugins are fetched over https, so an SSH key alone is not enough. Set it up once with the [GitHub CLI](https://cli.github.com):
+
+```
+gh auth login
+gh auth setup-git
+```
 
 ## Updating
 
