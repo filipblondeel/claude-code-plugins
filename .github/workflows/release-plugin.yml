@@ -1,4 +1,5 @@
 name: Release plugin
+run-name: Release ${{ inputs.plugin }} ${{ inputs.version || '(current version without -SNAPSHOT)' }}
 
 on:
   workflow_dispatch:
