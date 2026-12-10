@@ -40,6 +40,24 @@ In the desktop app: click **+** next to the prompt box → **Plugins** → **Add
 
 This repository is private: installing needs read access on GitHub and a git credential for github.com already on your machine (an SSH key, or `gh auth login` followed by `gh auth setup-git`).
 
+## Updating
+
+Run `/plugin marketplace update fiftythree-it` in a session, or turn on auto-update for the marketplace under **Marketplaces** in `/plugin`. Then run `/reload-plugins`, or start a new session.
+
+## Releasing
+
+Each plugin is released on its own. `main` holds work in progress at an `X.Y.Z-SNAPSHOT` version; the marketplace points every plugin at its latest release tag, `<plugin>--vX.Y.Z`, so users only get released versions.
+
+To release, open **Actions** → **Release plugin** → **Run workflow** on GitHub, pick the plugin, and leave the version empty to release the current snapshot (or enter `X.Y.Z`). From a shell: `gh workflow run release-plugin.yml -f plugin=<plugin>`.
+
+The workflow:
+
+1. Sets the plugin's version to `X.Y.Z`, commits, tags `<plugin>--vX.Y.Z` and publishes a GitHub release listing the commits that touched the plugin since its last release.
+2. Points the plugin's entry in `.claude-plugin/marketplace.json` at the new tag.
+3. Bumps the plugin on `main` to the next minor snapshot, e.g. `0.3.0-SNAPSHOT`.
+
+When you add a plugin, add its folder name to the `plugin` options in `.github/workflows/release-plugin.yml`.
+
 ## Uninstall
 
 At the prompt of a Claude Code terminal session:
