@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/fiftythree-it/claude-code-plugins.git",
         "path": "plugins/git-statusline",
-        "ref": "git-statusline--v0.2.0"
+        "ref": "git-statusline--v0.3.0"
       },
       "description": "Shows the current git repo, branch, ahead/behind, change counts and links to the remote and open PRs in the status line"
     }
