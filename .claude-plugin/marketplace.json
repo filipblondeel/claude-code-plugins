@@ -14,6 +14,11 @@
         "ref": "git-statusline--v0.3.0"
       },
       "description": "Shows the current git repo, branch, ahead/behind, change counts and links to the remote and open PRs in the status line"
+    },
+    {
+      "name": "context-statusline",
+      "source": "./plugins/context-statusline",
+      "description": "Shows how full the main session's context window is in the status line"
     }
   ],
   "description": "FiftyThree IT - Claude Code plugins"
