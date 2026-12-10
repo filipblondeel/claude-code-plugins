@@ -1,6 +1,6 @@
 {
   "name": "git-statusline",
-  "version": "0.2.0",
+  "version": "0.3.0-SNAPSHOT",
   "description": "Shows the current git repo, branch, ahead/behind, change counts and links to the remote and open PRs in the status line",
   "types": "./types/index.d.ts",
   "author": {
