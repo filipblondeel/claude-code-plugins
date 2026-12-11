@@ -7,22 +7,12 @@
   "plugins": [
     {
       "name": "git-statusline",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/filipblondeel/claude-code-plugins.git",
-        "path": "plugins/git-statusline",
-        "ref": "git-statusline--v0.3.0"
-      },
+      "source": "./plugins/git-statusline",
       "description": "Shows the current git repo, branch, ahead/behind, change counts and links to the remote and open PRs in the status line"
     },
     {
       "name": "context-statusline",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/filipblondeel/claude-code-plugins.git",
-        "path": "plugins/context-statusline",
-        "ref": "context-statusline--v0.1.0"
-      },
+      "source": "./plugins/context-statusline",
       "description": "Shows how full the main session's context window is in the status line"
     }
   ],
