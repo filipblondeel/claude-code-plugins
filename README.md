@@ -1,6 +1,6 @@
 # Claude Code plugins
 
-FiftyThree IT's Claude Code plugins, installable from this private marketplace.
+Claude Code plugins by Filip Blondeel, installable from this marketplace.
 
 ## Plugins
 
@@ -42,7 +42,7 @@ It composes with `git-statusline`: when both are installed the context line alwa
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install <plugin-name> --marketplace fiftythree-it/claude-code-plugins
+/plugin install <plugin-name> --marketplace filipblondeel/claude-code-plugins
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope = every session).
@@ -50,21 +50,14 @@ Answer `y` to add the marketplace, then pick a scope (user scope = every session
 From a shell:
 
 ```
-claude plugin install <plugin-name> --marketplace fiftythree-it/claude-code-plugins
+claude plugin install <plugin-name> --marketplace filipblondeel/claude-code-plugins
 ```
 
-In the desktop app: click **+** next to the prompt box → **Plugins** → **Add marketplace** with `fiftythree-it/claude-code-plugins`, then **Add plugin**.
-
-This repository is private: installing needs read access on GitHub and a git credential for `https://github.com` on your machine. Released plugins are fetched over https, so an SSH key alone is not enough. Set it up once with the [GitHub CLI](https://cli.github.com):
-
-```
-gh auth login
-gh auth setup-git
-```
+In the desktop app: click **+** next to the prompt box → **Plugins** → **Add marketplace** with `filipblondeel/claude-code-plugins`, then **Add plugin**.
 
 ## Updating
 
-Run `/plugin marketplace update fiftythree-it` in a session, or turn on auto-update for the marketplace under **Marketplaces** in `/plugin`. Then run `/reload-plugins`, or start a new session.
+Run `/plugin marketplace update filipblondeel` in a session, or turn on auto-update for the marketplace under **Marketplaces** in `/plugin`. Then run `/reload-plugins`, or start a new session.
 
 ## Releasing
 
@@ -93,13 +86,13 @@ node --test "test/**/*.test.ts"
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin uninstall <plugin-name>@fiftythree-it
+/plugin uninstall <plugin-name>@filipblondeel
 ```
 
 From a shell:
 
 ```
-claude plugin uninstall <plugin-name>@fiftythree-it
+claude plugin uninstall <plugin-name>@filipblondeel
 ```
 
 If you installed it in project or local scope, add `--scope project` or `--scope local` to the shell command, and run it from that project's directory.
@@ -113,6 +106,9 @@ The status line goes back to the default in new sessions. Restart any session th
 To also remove the marketplace (do this once every plugin from it is uninstalled):
 
 ```
-/plugin marketplace remove fiftythree-it
+/plugin marketplace remove filipblondeel
 ```
 
+## License
+
+[MIT](LICENSE)

@@ -1,15 +1,15 @@
 {
-  "name": "fiftythree-it",
+  "name": "filipblondeel",
   "owner": {
-    "name": "FiftyThree IT BV",
-    "url": "https://fiftythree-it.be"
+    "name": "Filip Blondeel",
+    "url": "https://github.com/filipblondeel"
   },
   "plugins": [
     {
       "name": "git-statusline",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/fiftythree-it/claude-code-plugins.git",
+        "url": "https://github.com/filipblondeel/claude-code-plugins.git",
         "path": "plugins/git-statusline",
         "ref": "git-statusline--v0.3.0"
       },
@@ -19,12 +19,12 @@
       "name": "context-statusline",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/fiftythree-it/claude-code-plugins.git",
+        "url": "https://github.com/filipblondeel/claude-code-plugins.git",
         "path": "plugins/context-statusline",
         "ref": "context-statusline--v0.1.0"
       },
       "description": "Shows how full the main session's context window is in the status line"
     }
   ],
-  "description": "FiftyThree IT - Claude Code plugins"
+  "description": "Filip Blondeel - Claude Code plugins"
 }

@@ -4,6 +4,7 @@
   "description": "Shows how full the main session's context window is in the status line",
   "types": "./types/index.d.ts",
   "author": {
-    "name": "FiftyThree IT"
+    "name": "Filip Blondeel",
+    "url": "https://github.com/filipblondeel"
   }
 }
