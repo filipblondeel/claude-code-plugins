@@ -17,7 +17,12 @@
     },
     {
       "name": "context-statusline",
-      "source": "./plugins/context-statusline",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/filipblondeel/claude-code-plugins.git",
+        "path": "plugins/context-statusline",
+        "ref": "context-statusline--v1.0.0"
+      },
       "description": "Shows how full the main session's context window is in the status line"
     }
   ],

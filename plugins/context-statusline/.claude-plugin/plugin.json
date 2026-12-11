@@ -1,6 +1,6 @@
 {
   "name": "context-statusline",
-  "version": "1.0.0",
+  "version": "1.1.0-SNAPSHOT",
   "description": "Shows how full the main session's context window is in the status line",
   "types": "./types/index.d.ts",
   "author": {
